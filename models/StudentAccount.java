@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class StudentAccount implements Cloneable{
+import composite.UniversityComponent;
+import state.*;
+
+public class StudentAccount implements Cloneable, UniversityComponent{
     
     //اجباري
     private String id, fullName, email;
@@ -13,10 +16,11 @@ public class StudentAccount implements Cloneable{
     private String phone, level, major;
     private Boolean scholship;
     private List<String> courses;
+    private AccountState state ;
 
     
     //منشئ مع builder
-    private StudentAccount (StudentAccountBuilder builder){
+    StudentAccount (StudentAccountBuilder builder){
         this.id = builder.id;
         this.fullName = builder.fullName;
         this.email = builder.email;
@@ -25,6 +29,7 @@ public class StudentAccount implements Cloneable{
         this.major = builder.major;
         this.scholship = builder.scholship;
         this.courses = builder.courses;
+        this.state = new PendingState();
     }
     
     // منشئ خاص يُستخدم للاستنساخ العميق (Deep Copy)
@@ -33,7 +38,7 @@ public class StudentAccount implements Cloneable{
             this.id = target.id;
             this.fullName = target.fullName;
             this.email = target.email;
-            this.phone = target.phone;
+            this.phone = null;
             this.level = target.level;
             this.major = target.major;
             this.scholship = target.scholship;
@@ -55,6 +60,7 @@ public class StudentAccount implements Cloneable{
     public String getmajor(){return this.major;}
     public Boolean getscholship(){return this.scholship;}
     public List<String> getcourses(){return Collections.unmodifiableList(courses);}
+    public String getStateName() {return this.state.getStateName();}
 
     //setting
     public void setid(String id){this.id = id;}
@@ -65,6 +71,7 @@ public class StudentAccount implements Cloneable{
     public void setmajor(String major){ this.major = major;}
     public void setscholship(Boolean scholship){this.scholship = scholship;}
     public void setcourses(String course){courses.add(course);}
+    public void setState(AccountState state) { this.state = state;}
 
     //اظهار نعلومات على شكل نص
     @Override
@@ -73,63 +80,23 @@ public class StudentAccount implements Cloneable{
                 "id='" + id + '\'' +
                 ", fullName='" + fullName + '\'' +
                 ", email='" + email + '\'' +
+                ", phone='" + phone + '\'' +
                 ", level='" + level + '\'' +
                 ", major='" + major + '\'' +
                 ", courses=" + courses +
                 '}';
     }
 
-    //builder
-    public static class StudentAccountBuilder {
-        //اجباري
-        private String id;
-        private String fullName;
-        private String email;
-        
-        //اختياري
-        private String phone = null;
-        private String level = "l1";
-        private String major = "";
-        private Boolean scholship = false;
-        private List<String> courses = new ArrayList<>();
-        //منشئ
-        public StudentAccountBuilder(String id, String fullName, String email){
-            this.id = id;
-            this.fullName = fullName;
-            this.email = email;
-        }
-        
-        // تعديل القيم الاختيارية
-        public StudentAccountBuilder phone(String phone){
-            this.phone = phone;
-            return this;
-        }
+    @Override 
+    public String getName(){return this.fullName;}
 
-        public StudentAccountBuilder level(String level){
-            this.level = level;
-            return this;
-        }
+    @Override 
+    public int getAccountCount(){return 1;}
 
-        public StudentAccountBuilder major(String major){
-            this.major = major;
-            return this;
-        }
+    // تفويض العمليات للحالة الحالية
+    public void activate() {state.activate(this);}
+    public void suspend() {state.suspend(this);}
+    public void close() {state.close(this);}
+    public boolean login() {return state.login(this);}
 
-        public StudentAccountBuilder scholship(Boolean scholship){
-            this.scholship = scholship;
-            return this;
-        }
-
-        public StudentAccountBuilder courses(List<String> courses){
-            if(courses != null){
-                this.courses = new ArrayList<>(courses);
-            }
-            return this;
-        }
-
-        public StudentAccount build(){
-            return new StudentAccount(this);
-        }
-
-    }
 }

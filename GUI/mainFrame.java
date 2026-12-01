@@ -120,7 +120,12 @@ public class mainFrame extends JFrame {
 
     private JScrollPane createTablePanel() {
         String[] columns = {"ID", "الاسم الكامل", "البريد", "المستوى", "التخصص", "منحة", "المقررات"};
-        tableModel = new DefaultTableModel(columns, 0);
+        tableModel = new DefaultTableModel(columns, 0){
+            @ Override
+            public boolean isCellEditable(int row, int column){
+                return false;
+            }
+        };
         JTable table = new JTable(tableModel);
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(BorderFactory.createTitledBorder("مستودع الحسابات (Singleton Repository)"));
@@ -162,6 +167,7 @@ public class mainFrame extends JFrame {
     // 2. منطق حفظ الإعدادات الحالية كقالب جديد (Prototype)
     private void handleSavePrototype() {
         String protoName = JOptionPane.showInputDialog(this, "أدخل اسماً للقالب (مثلاً: دفعة M1 شبكات):");
+        
         if (protoName != null && !protoName.trim().isEmpty()) {
             // نبني القالب ببيانات افتراضية للهوية ونأخذ المستوى والتخصص والمقررات من الحقول
             StudentAccount template = buildAccountFromFields("TEMPLATE", "قالب", "template@univ.dz");
@@ -236,10 +242,11 @@ public class mainFrame extends JFrame {
 
         StudentAccount.StudentAccountBuilder builder = new StudentAccount.StudentAccountBuilder(id, name, email);
 
+        builder.level((String) cmbLevel.getSelectedItem());
+
         if (!txtPhone.getText().trim().isEmpty()) {
             builder.phone(txtPhone.getText().trim());
         }
-        builder.level((String) cmbLevel.getSelectedItem());
 
         if (!txtMajor.getText().trim().isEmpty()) {
             builder.major(txtMajor.getText().trim());
