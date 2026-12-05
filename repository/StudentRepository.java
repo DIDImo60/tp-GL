@@ -3,6 +3,7 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import models.StudentAccount;
+import observer.AccountEventManager;
 
 public class StudentRepository {
 
@@ -26,6 +27,7 @@ public class StudentRepository {
             return false;
         }
         accounts.put(account.getid(), account);
+        AccountEventManager.getInstance().notifyObservers("CREATED", account);
         return true;
     }
 

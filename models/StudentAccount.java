@@ -60,7 +60,7 @@ public class StudentAccount implements Cloneable, UniversityComponent{
     public String getmajor(){return this.major;}
     public Boolean getscholship(){return this.scholship;}
     public List<String> getcourses(){return Collections.unmodifiableList(courses);}
-    public String getStateName() {return this.state.getStateName();}
+    public String getState() {return this.state.getStateName();}
 
     //setting
     public void setid(String id){this.id = id;}
