@@ -5,6 +5,9 @@ import java.util.Collections;
 import java.util.List;
 
 import composite.UniversityComponent;
+import decorator.BasicStudentService;
+import decorator.DynamicServiceDecorator;
+import decorator.StudentService;
 import state.*;
 
 public class StudentAccount implements Cloneable, UniversityComponent{
@@ -17,6 +20,7 @@ public class StudentAccount implements Cloneable, UniversityComponent{
     private Boolean scholship;
     private List<String> courses;
     private AccountState state ;
+    private StudentService serviceProfile;
 
     
     //منشئ مع builder
@@ -30,6 +34,7 @@ public class StudentAccount implements Cloneable, UniversityComponent{
         this.scholship = builder.scholship;
         this.courses = builder.courses;
         this.state = new PendingState();
+        this.serviceProfile = new BasicStudentService(this);
     }
     
     // منشئ خاص يُستخدم للاستنساخ العميق (Deep Copy)
@@ -61,6 +66,9 @@ public class StudentAccount implements Cloneable, UniversityComponent{
     public Boolean getscholship(){return this.scholship;}
     public List<String> getcourses(){return Collections.unmodifiableList(courses);}
     public String getState() {return this.state.getStateName();}
+    public String getServicesDescription() {
+    return this.serviceProfile.getDescription();
+}
 
     //setting
     public void setid(String id){this.id = id;}
@@ -98,5 +106,9 @@ public class StudentAccount implements Cloneable, UniversityComponent{
     public void suspend() {state.suspend(this);}
     public void close() {state.close(this);}
     public boolean login() {return state.login(this);}
-
+    
+    // دالة لإضافة خدمة جديدة
+    public void addService(String serviceName) {
+    this.serviceProfile = new DynamicServiceDecorator(this.serviceProfile, serviceName);
+}
 }
