@@ -21,7 +21,7 @@ public class JsonExport implements StudentExporter {
                 out.println("    \"id\": " + str(a.getid()) + ",");
                 out.println("    \"name\": " + str(a.getfullName()) + ",");
                 out.println("    \"level\": " + str(a.getlevel()) + ",");
-                out.println("    \"status\": "+ str(a.getState() +""));
+                out.println("    \"status\": "+ str(a.getStatu() +""));
                 out.println(it.hasNext() ? "  }," : "  }");
             }
             out.println("]");

@@ -65,7 +65,7 @@ public class StudentAccount implements Cloneable, UniversityComponent{
     public String getmajor(){return this.major;}
     public Boolean getscholship(){return this.scholship;}
     public List<String> getcourses(){return Collections.unmodifiableList(courses);}
-    public String getState() {return this.state.getStateName();}
+    public String getStatu() {return this.state.getStateName();}
     public String getServicesDescription() {
     return this.serviceProfile.getDescription();
 }
@@ -78,7 +78,7 @@ public class StudentAccount implements Cloneable, UniversityComponent{
     public void setlevel(String level){ this.level = level;}
     public void setmajor(String major){ this.major = major;}
     public void setscholship(Boolean scholship){this.scholship = scholship;}
-    public void setcourses(String course){courses.add(course);}
+    public void setcourses(List<String> course){courses = course;}
     public void setState(AccountState state) { this.state = state;}
 
     //اظهار نعلومات على شكل نص

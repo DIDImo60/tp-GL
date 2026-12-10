@@ -20,7 +20,7 @@ public class CsvExport implements StudentExporter {
                         esc(a.getid()),
                         esc(a.getfullName()),
                         esc(a.getlevel()),
-                        esc(a.getState())
+                        esc(a.getStatu())
                 ));
             }
         }

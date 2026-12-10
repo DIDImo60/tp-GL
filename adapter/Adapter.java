@@ -6,7 +6,6 @@ import models.StudentAccountBuilder;
 import java.util.ArrayList;
 import java.util.List;
 
-// Pattern: Adapter - Role: Adapter
 public class Adapter implements Target {
     private LegacyStudentSystem adaptee;
 
